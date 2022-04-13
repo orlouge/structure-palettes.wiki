@@ -130,6 +130,26 @@ This defines 10 possible villages: andesite/birch, andesite/spruce, andesite/dar
 
 Note that the weight of each palette is adjusted based on its completeness. In particular, the actual weight is the defined weight (1000 or the one you specified) multiplied by the number of replacement commands in the palette. This ensures that complete palettes (like the bone/stone one in the previous example) have the same chance of being used as combined ones if they're defined with the same weight.
 
+You should avoid defining incomplete incompatible palettes for the same group, as this can lead to unexpected combinations with vanilla materials. For instance:
+
+   birch_village_plains => minecraft:village_plains
+
+   birch_village_plains:
+   minecraft:oak_log -> minecraft:birch_log
+   minecraft:oak_planks -> minecraft:birch_planks
+
+   birch_village_plains:
+   minecraft:oak_log -> minecraft:stripped_birch_log
+
+   birch_village_plains:
+   minecraft:cobblestone -> minecraft:diorite
+
+   birch_village_plains:
+   minecraft:oak_planks -> minecraft:birch_planks
+   minecraft:cobblestone -> minecraft:andesite
+
+This will generate a village with oak planks if the second palette and the third palette are chosen first, because the resulting palette is not compatible with any other palette that replaces oak planks with birch planks.
+
 ### Virtual blocks
 Just like transformations sample palettes from palette groups, palettes can also sample from other palette groups. To actually use them, those palettes
 must define replacements for _virtual blocks_, whose names and identifiers begin with a `%`, instead of real ones. For instance:
