@@ -62,7 +62,7 @@ Regular palettes consist of a list of block replacements preceded by one or more
     minecraft:cobblestone -> minecraft:granite
     minecraft:mossy_cobblestone -> minecraft:granite
 
-When a transformation with `palettegroup1` is defined for `minecraft:village_plains`, some of the villages will have all their cobblestone blocks replaced with andesite, some will have diorite and some will have granite. Andesite, diorite and granite bloks won't appear at the same time in the same village. If you want to mix different blocks in the same structure you have to define them in the block replacement instruction:
+When a transformation with `palettegroup1` is defined for `minecraft:village_plains`, some of the villages will have all their cobblestone blocks replaced with andesite, some will have diorite and some will have granite. Andesite, diorite and granite blocks won't appear at the same time in the same village. If you want to mix different blocks in the same structure you have to define them in the block replacement instruction:
 
     palettegroup2:
     minecraft:cobblestone -> minecraft:stone_bricks,minecraft:cracked_stone_bricks
