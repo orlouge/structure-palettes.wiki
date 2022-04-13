@@ -146,6 +146,12 @@ must define replacements for _virtual blocks_, whose names and identifiers begin
     %slab -> minecraft:stone_brick_slab
     %wall -> minecraft:stone_brick_wall
 
+    rocks:
+    %solid -> ?
+    %stairs -> ?
+    %slab -> ?
+    %wall -> ?
+
     palettegroup1:
     minecraft:cobblestone -> %rocks:solid
     minecraft:cobblestone_stairs -> %rocks:stairs
@@ -160,7 +166,8 @@ must define replacements for _virtual blocks_, whose names and identifiers begin
     minecraft:diorite_wall -> %rocks:wall
     // etc.
 
-Every time the palette from `palettegroup1` or the one for `palettegroup2` is chosen to be used for a transformation, a palette from `rocks` will also be selected to replace the virtual identifiers with the actual blocks (andesite or stone bricks).
+Every time the palette from `palettegroup1` or the one for `palettegroup2` is chosen to be used for a transformation, a palette from `rocks` will also be selected to replace the virtual identifiers with the actual blocks (andesite or stone bricks). Replacing a block with `?` means that the
+original block will be used (cobblestone for `palettegroup1` and diorite for `palettegroup2`).
 
 ### Replacement conditions
 Using conditions, you can limit replacements to a certain biome, feature or jigsaw pool element, or to features and pool elements in general. The condition list is specified before the `->`:
