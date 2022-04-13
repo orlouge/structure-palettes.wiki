@@ -7,7 +7,7 @@ Empty lines and lines that begin with `//` are ignored by the mod. Redundant whi
     // this is a comment
 
 ## Transformations
-To apply modifications to a structure, a _transformation_ for that structure must be defined. Transformations consist of a _palette group_ name and a
+To apply modifications to a structure, one or more _transformations_ for that structure must be defined. Transformations consist of a _palette group_ name and a
 configured structure identifier (the ones used by the `/locate` command). For instance, the line:
 
     palettegroup => minecraft:village_plains
