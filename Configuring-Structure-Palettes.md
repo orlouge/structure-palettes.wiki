@@ -166,7 +166,7 @@ must define replacements for _virtual blocks_, whose names and identifiers begin
     minecraft:diorite_wall -> %rocks:wall
     // etc.
 
-Every time the palette from `palettegroup1` or the one for `palettegroup2` is chosen to be used for a transformation, a palette from `rocks` will also be selected to replace the virtual identifiers with the actual blocks (andesite or stone bricks). Replacing a block with `?` means that the
+Every time the palette from `palettegroup1` or the one for `palettegroup2` is chosen to be used for a transformation, a palette from `rocks` will also be selected to replace the virtual identifiers with `rocks` blocks (andesite, stone bricks or `?`). Replacing a block with `?` means that the
 original block will be used (cobblestone for `palettegroup1` and diorite for `palettegroup2`).
 
 ### Replacement conditions
