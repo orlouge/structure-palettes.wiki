@@ -39,7 +39,7 @@ You can limit the scope of the transformation to a certain biome:
 
     palettegroup => minecraft:village_plains (minecraft:meadow)
 
-This is merely a condition, it doesn't cause the village to spawn in the specified biome, as the proper way to do that is through tags. For convenience, the mod allows you to "fake" the list of biomes of the structure by adding a "+" to the biome identifier:
+This is merely a condition, it doesn't cause the village to be generated in the specified biome, as the proper way to do that is through tags. For convenience, the mod allows you to "fake" the list of biomes of the structure by adding a "+" to the biome identifier:
 
     palettegroup => minecraft:village_plains (minecraft:meadow)
     palettegroup => minecraft:village_plains (minecraft:forest+)
