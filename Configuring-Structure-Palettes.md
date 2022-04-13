@@ -1,12 +1,12 @@
-Configuration files are `.txt` files located in the `structurepalettes` config folder.
+Configuration files are `.txt` files located in the `structurepalettes` config folder that consist of comments, transformations and palettes.
 
-## Configuration DSL
-### Whitespaces and comments
-Empty lines and lines starting with `//` are ignored by the mod. Redundant whitespace characters are also ignored.
+# Configuration DSL
+## Whitespaces and comments
+Empty lines and lines that begin with `//` are ignored by the mod. Redundant whitespace characters are also ignored.
 
     // this is a comment
 
-### Transformations
+## Transformations
 To apply modifications to a structure, a _transformation_ for that structure must be defined. Transformations consist of a _palette group_ name and a
 configured structure identifier (the ones used by the `/locate` command). For instance, the line:
 
@@ -16,12 +16,15 @@ will transform every plains village using a random palette belonging to the grou
 
     70% palettegroup => minecraft:village_plains
 
+### Transformation groups
 Transformations are not mutually exclusive unless you define a _transformation group_:
 
     70% transformgroup: palettegroup1 => minecraft:village_plains
     90% transformgroup: palettegroup2 => minecraft:village_plains
 
 Only one of these two transformations will be used for each village. The first one has a 30% chance of failing and the second one has a 10% chance of failing.
+
+### Transformation order
 The order in which transformations from different transformation groups are applied is undefined, unless you specify it:
 
     70% transformgroup1:1 palettegroup1 => minecraft:village_plains
@@ -30,7 +33,9 @@ The order in which transformations from different transformation groups are appl
     50% :3 palettegroup2 => minecraft:village_plains
 
 Any transformation from `transformgroup1` will be applied before `transformgroup2`, and the one with the anonymous (non-mutually exclusive) transformation group will be applied last. Note that `group:1` and `group:2` are two different groups, and that `group:` is the same as `group:0`.
-You can also limit the scope of the transformation to a certain biome:
+
+### Biome conditions
+You can limit the scope of the transformation to a certain biome:
 
     palettegroup => minecraft:village_plains (minecraft:meadow)
 
@@ -41,3 +46,86 @@ This is merely a condition, it doesn't cause the village to spawn in the specifi
     palettegroup => minecraft:village_plains (minecraft:birch_forest+)
 
 This feature doesn't always work properly. For instance, Overworld structures will spawn on the Nether roof if they're added to Nether biomes.
+
+## Palettes
+Regular palettes consist of a list of block replacements preceded by one or more palette group names to which the palette belongs to.
+
+    palettegroup1:
+    minecraft:cobblestone -> minecraft:andesite
+    minecraft:mossy_cobblestone -> minecraft:andesite
+
+    palettegroup1:
+    minecraft:cobblestone -> minecraft:diorite
+    minecraft:mossy_cobblestone -> minecraft:diorite
+
+    palettegroup1,palettegroup2:
+    minecraft:cobblestone -> minecraft:granite
+    minecraft:mossy_cobblestone -> minecraft:granite
+
+When a transformation with `palettegroup1` is defined for `minecraft:village_plains`, some of the villages will have all their cobblestone blocks replaced with andesite, some will have diorite and some will have granite. Andesite, diorite and granite bloks won't appear at the same time in the same village. If you want to mix different blocks in the same structure you have to define them in the block replacement instruction:
+
+    palettegroup2:
+    minecraft:cobblestone -> minecraft:stone_bricks,minecraft:cracked_stone_bricks
+    minecraft:mossy_cobblestone -> minecraft:mossy_stone_bricks
+
+### Weighted palettes
+
+Normally, all the palettes from the same group have the same chance of being used. If you want some palettes to be used more frequently than others, you can specify their weight (the default weight is 1000):
+
+    palettegroup1 => minecraft:village_plains
+
+    1000 palettegroup1:
+    minecraft:cobblestone -> minecraft:andesite
+    minecraft:mossy_cobblestone -> minecraft:andesite
+
+    // diorite villages are now twice as common as andesite and granite villages
+    2000 palettegroup1:
+    minecraft:cobblestone -> minecraft:diorite
+    minecraft:mossy_cobblestone -> minecraft:diorite
+
+    1000 palettegroup1, 2000 palettegroup2:
+    minecraft:cobblestone -> minecraft:granite
+    minecraft:mossy_cobblestone -> minecraft:granite
+
+You can also specify weights for mixed block lists:
+
+    500 palettegroup2:
+    minecraft:cobblestone -> 70 minecraft:stone_bricks,30 minecraft:cracked_stone_bricks
+    minecraft:mossy_cobblestone -> minecraft:mossy_stone_bricks
+
+### Combined palettes
+Unlike transformations, palettes from the same group are not always mutually exclusive. In particular, palettes are considered _compatible_ if **all** the blocks they replace are different (regardless of the conditions). When a palette is sampled from a group, the mod will continue sampling other palettes and combine them until there are no more left. This allows you to concisely define a large number of palettes by defining them partially and letting the mod define all possible combinations for you. For instance:
+
+    palettegroup1:
+    minecraft:cobblestone -> minecraft:andesite
+    minecraft:mossy_cobblestone -> minecraft:andesite
+
+    palettegroup1:
+    minecraft:cobblestone -> minecraft:diorite
+    minecraft:mossy_cobblestone -> minecraft:diorite
+
+    palettegroup1:
+    minecraft:cobblestone -> minecraft:granite
+    minecraft:mossy_cobblestone -> minecraft:granite
+
+    palettegroup1:
+    minecraft:oak_log -> minecraft:birch_log
+    minecraft:oak_planks -> minecraft:birch_planks
+
+    palettegroup1:
+    minecraft:oak_log -> minecraft:spruce_log
+    minecraft:oak_planks -> minecraft:spruce_planks
+
+    palettegroup1:
+    minecraft:oak_log -> minecraft:dark_oak_log
+    minecraft:oak_planks -> minecraft:dark_oak_planks
+
+    palettegroup1:
+    minecraft:oak_log -> minecraft:bone_block
+    minecraft:oak_planks -> minecraft:bone_block
+    minecraft:cobblestone -> 70 minecraft:stone_bricks,30 minecraft:cracked_stone_bricks
+    minecraft:mossy_cobblestone -> minecraft:mossy_stone_bricks
+
+This defines 10 possible villages: andesite/birch, andesite/spruce, andesite/dark_oak, diorite/birch, diorite/spruce, diorite/dark_oak, granite/birch, granite/spruce, granite/dark_oak and bone/stonebricks.
+
+Note that the weight of each palette is adjusted based on its completeness. In particular, the actual weight is the defined weight (1000 or the one you specified) multiplied by the number of replacement commands in the palette. This ensures that complete palettes (like the bone/stone one in the previous example) have the same chance of being used as combined ones if they're defined with the same weight.
