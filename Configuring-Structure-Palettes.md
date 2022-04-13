@@ -171,7 +171,7 @@ The current possible conditions are:
 * `feature`: the replacement is only applied inside a feature (e.g. the oak trees in a plains village)
 * `feature=id`: the replacement is only applied inside a feature with the identifier "id"
 * `poolelement`: the replacement is only applied inside a structure pool element (e.g. houses in a village)
-* `poolelement=id`: the replacement is only applied inside a pool element with the identifier "id"
+* `poolelement=id`: the replacement is only applied inside a pool element with the identifier "id" (see [Village/Structure#All_structures](https://minecraft.fandom.com/wiki/Village/Structure#All_structures) for instance)
 * `biome=id`: the replacement is only applied if the structure is inside of a "id" biome
 
 You can invert conditions by prepending them with a `!`. For instance:
