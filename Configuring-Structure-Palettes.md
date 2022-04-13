@@ -132,21 +132,21 @@ Note that the weight of each palette is adjusted based on its completeness. In p
 
 You should avoid defining incomplete incompatible palettes for the same group, as this can lead to unexpected combinations with vanilla materials. For instance:
 
-   birch_village_plains => minecraft:village_plains
+    birch_village_plains => minecraft:village_plains
 
-   birch_village_plains:
-   minecraft:oak_log -> minecraft:birch_log
-   minecraft:oak_planks -> minecraft:birch_planks
+    birch_village_plains:
+    minecraft:oak_log -> minecraft:birch_log
+    minecraft:oak_planks -> minecraft:birch_planks
 
-   birch_village_plains:
-   minecraft:oak_log -> minecraft:stripped_birch_log
+    birch_village_plains: 
+    minecraft:oak_log -> minecraft:stripped_birch_log
 
-   birch_village_plains:
-   minecraft:cobblestone -> minecraft:diorite
+    birch_village_plains:
+    minecraft:cobblestone -> minecraft:diorite
 
-   birch_village_plains:
-   minecraft:oak_planks -> minecraft:birch_planks
-   minecraft:cobblestone -> minecraft:andesite
+    birch_village_plains:
+    minecraft:oak_planks -> minecraft:birch_planks
+    minecraft:cobblestone -> minecraft:andesite
 
 This will generate a village with oak planks if the second palette and the third palette are chosen first, because the resulting palette is not compatible with any other palette that replaces oak planks with birch planks.
 
