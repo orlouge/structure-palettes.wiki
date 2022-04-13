@@ -94,7 +94,7 @@ You can also specify weights for mixed block lists:
     minecraft:mossy_cobblestone -> minecraft:mossy_stone_bricks
 
 ### Combined palettes
-Unlike transformations, palettes from the same group are not always mutually exclusive. In particular, palettes are considered _compatible_ if **all** the blocks they replace are different (regardless of the conditions). When a palette is sampled from a group, the mod will continue sampling other palettes and combine them until there are no more left. This allows you to concisely define a large number of palettes by defining them partially and letting the mod define all possible combinations for you. For instance:
+Unlike transformations, palettes from the same group are not always mutually exclusive. In particular, palettes are considered _compatible_ if **all** the blocks they replace are different (regardless of the conditions). When a palette is sampled from a group, the mod will continue sampling other palettes and combine them to fill the "holes" until there are no more compatible palettes left. This allows you to concisely define a large number of palettes by defining them partially and letting the mod define all possible combinations for you. For instance:
 
     palettegroup1:
     minecraft:cobblestone -> minecraft:andesite
@@ -129,3 +129,54 @@ Unlike transformations, palettes from the same group are not always mutually exc
 This defines 10 possible villages: andesite/birch, andesite/spruce, andesite/dark_oak, diorite/birch, diorite/spruce, diorite/dark_oak, granite/birch, granite/spruce, granite/dark_oak and bone/stonebricks.
 
 Note that the weight of each palette is adjusted based on its completeness. In particular, the actual weight is the defined weight (1000 or the one you specified) multiplied by the number of replacement commands in the palette. This ensures that complete palettes (like the bone/stone one in the previous example) have the same chance of being used as combined ones if they're defined with the same weight.
+
+### Virtual blocks
+Just like transformations sample palettes from palette groups, palettes can also sample from other palette groups. To actually use them, those palettes
+must define replacements for _virtual blocks_, whose names and identifiers begin with a `%`, instead of real ones. For instance:
+
+    rocks:
+    %solid -> minecraft:andesite
+    %stairs -> minecraft:andesite_stairs
+    %slab -> minecraft:andesite_slab
+    %wall -> minecraft:andesite_wall
+
+    rocks:
+    %solid -> minecraft:stone_bricks
+    %stairs -> minecraft:stone_brick_stairs
+    %slab -> minecraft:stone_brick_slab
+    %wall -> minecraft:stone_brick_wall
+
+    palettegroup1:
+    minecraft:cobblestone -> %rocks:solid
+    minecraft:cobblestone_stairs -> %rocks:stairs
+    minecraft:cobblestone_slab -> %rocks:slab
+    minecraft:cobblestone_wall -> %rocks:wall
+    // etc.
+
+    palettegroup2:
+    minecraft:diorite -> %rocks:solid
+    minecraft:diorite_stairs -> %rocks:stairs
+    minecraft:diorite_slab -> %rocks:slab
+    minecraft:diorite_wall -> %rocks:wall
+    // etc.
+
+Every time the palette from `palettegroup1` or the one for `palettegroup2` is chosen to be used for a transformation, a palette from `rocks` will also be chosen to replace the virtual identifiers with the actual blocks (andesite or stone bricks).
+
+### Replacement conditions
+Using conditions, you can limit replacements to a certain biome, feature or jigsaw pool element, or to features and pool elements in general. The condition list is specified before the `->`:
+
+    abc:def (condition1,condition2,...) -> aaa:bbb
+
+The current possible conditions are:
+* `feature`: the replacement is only applied inside a feature (e.g. the oak trees in a plains village)
+* `feature=id`: the replacement is only applied inside a feature with the identifier "id"
+* `poolelement`: the replacement is only applied inside a structure pool element (e.g. houses in a village)
+* `poolelement=id`: the replacement is only applied inside a pool element with the identifier "id"
+* `biome=id`: the replacement is only applied if the structure is inside of a "id" biome
+
+You can invert conditions by prepending them with a `!`. For instance:
+
+    palettegroup1:
+    minecraft:oak_log (feature) -> minecraft:birch_log
+    minecraft:oak_log (!feature) -> minecraft:stripped_birch_log
+    minecraft:cobblestone (biome=minecraft:meadow) -> minecraft:andesite
