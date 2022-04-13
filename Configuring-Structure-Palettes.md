@@ -12,7 +12,7 @@ configured structure identifier (the ones used by the `/locate` command). For in
 
     palettegroup => minecraft:village_plains
 
-will transform every plains village using a random palette belonging to the group called `palettegroup`, which must be defined somewhere in the current configuration file or in any another one. If you don't want to always apply this transformation, you can specify the chance of the transformation being used:
+will transform every plains village using a random palette belonging to the group called `palettegroup`, which must be defined somewhere in the current configuration file or in any another one (see [Palettes](#palettes)). If you don't want to always apply this transformation, you can specify the chance of the transformation being used:
 
     70% palettegroup => minecraft:village_plains
 
@@ -94,7 +94,7 @@ You can also specify weights for mixed block lists:
     minecraft:mossy_cobblestone -> minecraft:mossy_stone_bricks
 
 ### Combined palettes
-Unlike transformations, palettes from the same group are not always mutually exclusive. In particular, palettes are considered _compatible_ if **all** the blocks they replace are different (regardless of the conditions). When a palette is sampled from a group, the mod will continue sampling other palettes and combine them to fill the "holes" until there are no more compatible palettes left. This allows you to concisely define a large number of palettes by defining them partially and letting the mod define all possible combinations for you. For instance:
+Unlike transformations, palettes from the same group are not always mutually exclusive. In particular, palettes are considered _compatible_ if **all** the blocks they replace are different (regardless of the conditions). When a palette is sampled from a group, the mod will continue sampling other palettes and combine them to fill the "holes" until there are no more compatible palettes left. This allows you to concisely define a large number of palettes by defining them partially and letting the mod construct all possible combinations for you. For instance:
 
     palettegroup1:
     minecraft:cobblestone -> minecraft:andesite
@@ -160,7 +160,7 @@ must define replacements for _virtual blocks_, whose names and identifiers begin
     minecraft:diorite_wall -> %rocks:wall
     // etc.
 
-Every time the palette from `palettegroup1` or the one for `palettegroup2` is chosen to be used for a transformation, a palette from `rocks` will also be chosen to replace the virtual identifiers with the actual blocks (andesite or stone bricks).
+Every time the palette from `palettegroup1` or the one for `palettegroup2` is chosen to be used for a transformation, a palette from `rocks` will also be selected to replace the virtual identifiers with the actual blocks (andesite or stone bricks).
 
 ### Replacement conditions
 Using conditions, you can limit replacements to a certain biome, feature or jigsaw pool element, or to features and pool elements in general. The condition list is specified before the `->`:
