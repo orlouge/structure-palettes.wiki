@@ -12,7 +12,7 @@ configured structure identifier (the ones used by the `/locate` command). For in
 
     palettegroup => minecraft:village_plains
 
-will transform every plains village using a random palette belonging to the group called `palettegroup`, which must be defined somewhere in the current configuration file or in any another one (see [Palettes](#palettes)). The command also accepts the identifiers of worldgen features like dungeons (aka minecraft:monster_room) instead of configured structures, though this is mostly untested as structures are the main focus of this mod.
+will transform every plains village using a random palette belonging to the group called `palettegroup`, which must be defined somewhere in the current configuration file or in any another one (see [Palettes](#palettes)). The command also accepts the identifiers of worldgen features like dungeons (`minecraft:monster_room`) instead of configured structures, though this is mostly untested since structures are the main focus of this mod.
 
 If you don't want to always apply this transformation, you can specify the chance of the transformation being used:
 
