@@ -24,10 +24,10 @@ Transformations are not mutually exclusive unless you specify a _transformation 
     70% transformgroup: palettegroup1 => minecraft:village_plains
     90% transformgroup: palettegroup2 => minecraft:village_plains
 
-At most one of these two transformations will be used for each village, selected at random. If the first one is selected first, there's a 70% chance the transformation will be applied, and a 30% chance the mod will try again with the second one. If that one also fails (10% chance), no transformation is applied.
+At most one of these two transformations will be used for each village, selected at random. If the first one is selected first, there's a 70% chance the transformation will be applied, and a 30% chance the mod will try again with the second one. If that one also fails (10% chance), no transformation will be applied.
 
 ### Transformation order
-The order in which transformations from different transformation groups are applied is undefined, unless you specify it after the transformation group name):
+The order in which transformations from different transformation groups are applied is undefined, unless you specify it after the transformation group name:
 
     70% transformgroup1:1 palettegroup1 => minecraft:village_plains
     90% transformgroup1:1 palettegroup2 => minecraft:village_plains
