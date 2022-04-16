@@ -19,29 +19,29 @@ If you don't want to always apply this transformation, you can specify the chanc
     70% palettegroup => minecraft:village_plains
 
 ### Transformation groups
-Transformations are not mutually exclusive unless you define a _transformation group_:
+Transformations are not mutually exclusive unless you specify a _transformation group_ name (`transformgroup` in the following example):
 
     70% transformgroup: palettegroup1 => minecraft:village_plains
     90% transformgroup: palettegroup2 => minecraft:village_plains
 
-Only one of these two transformations will be used for each village. The first one has a 30% chance of failing and the second one has a 10% chance of failing.
+At most one of these two transformations will be used for each village, selected at random. If the first one is selected first, there's a 70% chance the transformation will be applied, and a 30% chance the mod will try again with the second one. If that one also fails (10% chance), no transformation is applied.
 
 ### Transformation order
-The order in which transformations from different transformation groups are applied is undefined, unless you specify it:
+The order in which transformations from different transformation groups are applied is undefined, unless you specify it after the transformation group name):
 
     70% transformgroup1:1 palettegroup1 => minecraft:village_plains
     90% transformgroup1:1 palettegroup2 => minecraft:village_plains
     transformgroup2:2 palettegroup3 => minecraft:village_plains
     50% :3 palettegroup2 => minecraft:village_plains
 
-Any transformation from `transformgroup1` will be applied before `transformgroup2`, and the one with the anonymous (non-mutually exclusive) transformation group will be applied last. Note that `group:1` and `group:2` are two different groups, and that `group:` is the same as `group:0`.
+Any transformation from `transformgroup1` will be applied before `transformgroup2`, and the one with the anonymous (non-mutually exclusive) transformation group will be applied last. Note that `group:1` and `group:2` are two different groups (that is, the order is part of the name), and that `group:` is the same as `group:0`.
 
 ### Biome conditions
 You can limit the scope of the transformation to a certain biome:
 
     palettegroup => minecraft:village_plains (minecraft:meadow)
 
-This is merely a condition, it doesn't cause the village to be generated in the specified biome, as the proper way to do that is through tags. For convenience, the mod allows you to "fake" the list of biomes of the structure by adding a "+" to the biome identifier:
+This is merely a condition, it doesn't cause the village to be generated in the specified biome if it normally doesn't, as the proper way to do that is through tags. For convenience, the mod allows you to "fake" the list of biomes of the structure by adding a "+" to the biome identifier:
 
     palettegroup => minecraft:village_plains (minecraft:meadow)
     palettegroup => minecraft:village_plains (minecraft:forest+)
